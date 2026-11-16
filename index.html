@@ -962,6 +962,64 @@
     </div>
 <!-- 🔴 LIVE CLASS & INTERACTIVE POLL CONTROLLER -->
 <div id="sectionLiveDesk" class="hidden bg-slate-900 border border-rose-500/30 rounded-3xl p-5 sm:p-7 space-y-6 shadow-2xl">
+  <!-- 🌟 റെക്കോർഡഡ് ക്ലാസുകളും നോട്ട്സുകളും മാനേജ് ചെയ്യുന്ന അഡ്മിൻ ബോക്സ് -->
+  <div class="bg-slate-950 border border-cyan-500/30 rounded-3xl p-4 sm:p-5 space-y-5 mt-4">
+    <h4 class="text-sm font-black text-cyan-400 flex items-center space-x-2">
+      <span>📁</span><span>റെക്കോർഡഡ് ക്ലാസുകൾ & സ്റ്റഡി നോട്ട്സ് മാനേജർ</span>
+    </h4>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <!-- റെക്കോർഡഡ് വീഡിയോ ചേർക്കാൻ -->
+      <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-3">
+        <h5 class="font-bold text-white">📼 പുതിയ റെക്കോർഡഡ് ക്ലാസ് ചേർക്കുക</h5>
+        <input type="text" id="admVidTitle" placeholder="ക്ലാസിന്റെ പേര്" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+        <input type="text" id="admVidUrl" placeholder="യൂട്യൂബ് ലിങ്ക് (YouTube Unlisted/Public URL)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+        <select id="admVidAccess" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-amber-300 font-bold">
+          <option value="FREE">🟢 സൗജന്യ ക്ലാസ് (Free)</option>
+          <option value="PAID">🔒 പ്രീമിയം ക്ലാസ് (Paid Only)</option>
+        </select>
+        <button onclick="adminUploadRecordedVideo()" class="w-full py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl cursor-pointer transition">വീഡിയോ പബ്ലിഷ് ചെയ്യുക</button>
+      </div>
+
+      <!-- സ്റ്റഡി നോട്ട്സ് ചേർക്കാൻ -->
+      <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <h5 class="font-bold text-white">📚 പുതിയ സ്റ്റഡി നോട്ട്സ് ചേർക്കുക</h5>
+          <button type="button" onclick="convertGoogleDocToPdfLink('admNotePdfUrl')" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30 cursor-pointer">
+            🔄 Direct PDF ആക്കുക
+          </button>
+        </div>
+        <input type="text" id="admNoteTitle" placeholder="നോട്ട്സിന്റെ പേര്" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+        <input type="text" id="admNotePdfUrl" placeholder="ഗൂഗിൾ ഡ്രൈവ്/ഡോക്സ് PDF ലിങ്ക്" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono">
+        <select id="admNoteAccess" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-amber-300 font-bold">
+          <option value="FREE">🟢 സൗജന്യ നോട്ട് (Free)</option>
+          <option value="PAID">🔒 പ്രീമിയം നോട്ട് (Paid Only)</option>
+        </select>
+        <button onclick="adminUploadStudyNote()" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl cursor-pointer transition">നോട്ട്സ് പബ്ലിഷ് ചെയ്യുക</button>
+      </div>
+    </div>
+
+    <!-- നിലവിൽ ആഡ് ചെയ്തവയുടെ ലിസ്റ്റ് -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-800">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+        <h5 class="text-xs font-bold text-cyan-400 flex items-center space-x-1.5">
+          <span>📼</span><span>അപ്‌ലോഡ് ചെയ്ത റെക്കോർഡഡ് ക്ലാസുകൾ</span>
+        </h5>
+        <div id="adminRecordedVideosList" class="space-y-2 max-h-48 overflow-y-auto custom-scroll pr-1 text-xs">
+          <p class="text-[11px] text-slate-500 text-center py-4">ശേഖരിക്കുന്നു...</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+        <h5 class="text-xs font-bold text-emerald-400 flex items-center space-x-1.5">
+          <span>📚</span><span>അപ്‌ലോഡ് ചെയ്ത സ്റ്റഡി നോട്ട്സ്</span>
+        </h5>
+        <div id="adminStudyNotesList" class="space-y-2 max-h-48 overflow-y-auto custom-scroll pr-1 text-xs">
+          <p class="text-[11px] text-slate-500 text-center py-4">ശേഖരിക്കുന്നു...</p>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-3">
     <div>
       <h3 class="text-base sm:text-lg font-black text-white flex items-center space-x-2">
@@ -1675,22 +1733,19 @@
       return (val !== undefined && val !== null && val !== '') ? val : '-';
     }
 
-   function verifyPin() {
+  function verifyPin() {
       const entered = document.getElementById('adminPinInput').value.trim();
       if (entered === ADMIN_SECRET_PIN) {
         document.getElementById('pinLockModal').classList.add('hidden');
         localStorage.removeItem('sk_firebase_q_node');
 
-        // 🌟 PIN ശരിയാണെങ്കിൽ മാത്രം OneSignal-ൽ അഡ്മിനെ ലോഗിൻ ചെയ്യിക്കുന്നു
         if (window.OneSignalDeferred) {
           window.OneSignalDeferred.push(async function(OneSignal) {
             try {
               await OneSignal.login("ADMIN_SK_PSC");
               await OneSignal.Notifications.requestPermission();
               await OneSignal.User.PushSubscription.optIn();
-            } catch(e) {
-              console.error("Admin OneSignal error:", e);
-            }
+            } catch(e) {}
           });
         }
 
@@ -1702,10 +1757,13 @@
         loadStudentChatsAdmin(false);
         loadSubscriptionConfig();
         loadMainExamFoldersConfig();
+        
+        // 👇 ഈ വരികൾ ഇവിടെ കൃത്യമായി നൽകുക 👇
+        loadAdminRecordedVideos();
+        loadAdminStudyNotes();
 
-        // 👇 ഈ വരി ഇവിടെ കൃത്യമായി നൽകുക 👇
-       checkCurrentSimpleDailyQuiz();
-checkLiveStatusAdmin(); // 👈 ഈ വരി കൂടെ ചേർക്കുക
+        checkCurrentSimpleDailyQuiz();
+        checkLiveStatusAdmin();
 
         setInterval(() => { loadStudentChatsAdmin(false); }, 12000);
       } else {
@@ -4112,49 +4170,24 @@ async function checkLiveStatusAdmin() {
 }
     
   </script>
-  <!-- 🌟 റെക്കോർഡഡ് ക്ലാസുകളും നോട്ട്സുകളും മാനേജ് ചെയ്യുന്ന അഡ്മിൻ ബോക്സ് -->
-<div class="bg-slate-900 border border-cyan-500/30 rounded-3xl p-5 sm:p-7 space-y-5 shadow-2xl mt-6">
-  <h3 class="text-base font-black text-cyan-400 flex items-center space-x-2">
-    <span>📁</span><span>റെക്കോർഡഡ് ക്ലാസുകൾ & സ്റ്റഡി നോട്ട്സ് മാനേജർ</span>
-  </h3>
   
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-    <!-- റെക്കോർഡഡ് വീഡിയോ ചേർക്കാൻ -->
-    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
-      <h4 class="font-bold text-white">📼 പുതിയ റെക്കോർഡഡ് ക്ലാസ് ചേർക്കുക</h4>
-      <input type="text" id="admVidTitle" placeholder="ക്ലാസിന്റെ പേര്" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-      <input type="text" id="admVidUrl" placeholder="യൂട്യൂബ് ലിങ്ക് (YouTube Unlisted/Public URL)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-      <button onclick="adminUploadRecordedVideo()" class="w-full py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl cursor-pointer">വീഡിയോ പബ്ലിഷ് ചെയ്യുക</button>
-    </div>
-
-    <!-- സ്റ്റഡി നോട്ട്സ് ചേർക്കാൻ -->
-    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
-      <h4 class="font-bold text-white">📚 പുതിയ സ്റ്റഡി നോട്ട്സ് ചേർക്കുക</h4>
-      <input type="text" id="admNoteTitle" placeholder="നോട്ട്സിന്റെ പേര്" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-      <input type="text" id="admNotePdfUrl" placeholder="ഗൂഗിൾ ഡ്രൈവ്/ഡിറക്റ്റ് PDF ലിങ്ക്" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
-      <select id="admNoteAccess" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-amber-300 font-bold">
-        <option value="FREE">🟢 സൗജന്യ നോട്ട് (Free)</option>
-        <option value="PAID">🔒 പ്രീമിയം നോട്ട് (Paid Only)</option>
-      </select>
-      <button onclick="adminUploadStudyNote()" class="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl cursor-pointer">നോട്ട്സ് പബ്ലിഷ് ചെയ്യുക</button>
-    </div>
-  </div>
-</div>
 
 <script>
 async function adminUploadRecordedVideo() {
   const title = document.getElementById('admVidTitle').value.trim();
   const youtubeUrl = document.getElementById('admVidUrl').value.trim();
+  const accessType = document.getElementById('admVidAccess')?.value || 'FREE';
   if (!title || !youtubeUrl) return alert("ദയവായി വിവരങ്ങൾ നൽകുക!");
 
   await fetch(`${FIREBASE_DB_URL}/recorded_videos.json`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ title, youtubeUrl, date: new Date().toLocaleDateString('en-GB') })
+    body: JSON.stringify({ title, youtubeUrl, accessType, date: new Date().toLocaleDateString('en-GB') })
   });
   alert("✅ റെക്കോർഡഡ് ക്ലാസ് വിജയകരമായി ചേർത്തു!");
   document.getElementById('admVidTitle').value = '';
   document.getElementById('admVidUrl').value = '';
+  loadAdminRecordedVideos();
 }
 
 async function adminUploadStudyNote() {
@@ -4171,6 +4204,80 @@ async function adminUploadStudyNote() {
   alert("✅ സ്റ്റഡി നോട്ട്സ് വിജയകരമായി ചേർത്തു!");
   document.getElementById('admNoteTitle').value = '';
   document.getElementById('admNotePdfUrl').value = '';
+  loadAdminStudyNotes();
+}
+  // അഡ്മിൻ പാനലിൽ റെക്കോർഡഡ് ക്ലാസുകൾ ലോഡ് ചെയ്യാൻ
+async function loadAdminRecordedVideos() {
+  const container = document.getElementById('adminRecordedVideosList');
+  if (!container) return;
+  try {
+    const res = await fetch(`${FIREBASE_DB_URL}/recorded_videos.json`);
+    const data = await res.json();
+    if (!data) {
+      container.innerHTML = '<p class="text-[11px] text-slate-500 text-center py-4">വീഡിയോകൾ ഒന്നും ലഭ്യമല്ല.</p>';
+      return;
+    }
+    container.innerHTML = '';
+    Object.entries(data).forEach(([id, vid]) => {
+      const row = document.createElement('div');
+      row.className = "bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2 text-xs";
+     row.innerHTML = `
+        <div class="min-w-0">
+          <span class="font-bold text-white truncate block">${vid.title}</span>
+          <div class="flex items-center space-x-2 mt-0.5">
+            <span class="text-[9px] ${vid.accessType === 'PAID' ? 'text-amber-400' : 'text-emerald-400'} font-bold">${vid.accessType || 'FREE'}</span>
+            <span class="text-[9px] text-slate-500 font-mono">• ${vid.date || ''}</span>
+          </div>
+        </div>
+        <button onclick="deleteAdminItem('recorded_videos', '${id}')" class="px-2.5 py-1 bg-rose-600/80 hover:bg-rose-500 text-white rounded-lg text-[10px] font-bold cursor-pointer shrink-0">ഡിലീറ്റ്</button>
+      `;
+      container.appendChild(row);
+    });
+  } catch(e) {
+    container.innerHTML = '<p class="text-[11px] text-rose-400 text-center py-4">ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.</p>';
+  }
+}
+
+// അഡ്മിൻ പാനലിൽ സ്റ്റഡി നോട്ട്സ് ലോഡ് ചെയ്യാൻ
+async function loadAdminStudyNotes() {
+  const container = document.getElementById('adminStudyNotesList');
+  if (!container) return;
+  try {
+    const res = await fetch(`${FIREBASE_DB_URL}/study_notes.json`);
+    const data = await res.json();
+    if (!data) {
+      container.innerHTML = '<p class="text-[11px] text-slate-500 text-center py-4">നോട്ട്സുകൾ ഒന്നും ലഭ്യമല്ല.</p>';
+      return;
+    }
+    container.innerHTML = '';
+    Object.entries(data).forEach(([id, note]) => {
+      const row = document.createElement('div');
+      row.className = "bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between gap-2 text-xs";
+      row.innerHTML = `
+        <div class="min-w-0">
+          <span class="font-bold text-white truncate block">${note.title}</span>
+          <span class="text-[9px] ${note.accessType === 'PAID' ? 'text-amber-400' : 'text-emerald-400'} font-bold">${note.accessType || 'FREE'}</span>
+        </div>
+        <button onclick="deleteAdminItem('study_notes', '${id}')" class="px-2.5 py-1 bg-rose-600/80 hover:bg-rose-500 text-white rounded-lg text-[10px] font-bold cursor-pointer shrink-0">ഡിലീറ്റ്</button>
+      `;
+      container.appendChild(row);
+    });
+  } catch(e) {
+    container.innerHTML = '<p class="text-[11px] text-rose-400 text-center py-4">ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.</p>';
+  }
+}
+
+// ഫയർബേസിൽ നിന്ന് ഡിലീറ്റ് ചെയ്യാനുള്ള ഫംഗ്ഷൻ
+async function deleteAdminItem(nodeName, itemId) {
+  if (!confirm("ഈ ഐറ്റം നീക്കം ചെയ്യണമെന്നുറപ്പാണോ?")) return;
+  try {
+    await fetch(`${FIREBASE_DB_URL}/${nodeName}/${itemId}.json`, { method: 'DELETE' });
+    alert("വിജയകരമായി ഡിലീറ്റ് ചെയ്തു!");
+    loadAdminRecordedVideos();
+    loadAdminStudyNotes();
+  } catch(e) {
+    alert("ഡിലീറ്റ് ചെയ്യുന്നതിൽ തടസ്സം നേരിട്ടു.");
+  }
 }
 </script>
   <!-- 🌟 PWA ആപ്പ് ഇൻസ്റ്റാൾ ബട്ടൺ -->
