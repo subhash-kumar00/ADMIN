@@ -4110,7 +4110,69 @@ async function checkLiveStatusAdmin() {
     }
   } catch(e) {}
 }
+    
   </script>
+  <!-- 🌟 റെക്കോർഡഡ് ക്ലാസുകളും നോട്ട്സുകളും മാനേജ് ചെയ്യുന്ന അഡ്മിൻ ബോക്സ് -->
+<div class="bg-slate-900 border border-cyan-500/30 rounded-3xl p-5 sm:p-7 space-y-5 shadow-2xl mt-6">
+  <h3 class="text-base font-black text-cyan-400 flex items-center space-x-2">
+    <span>📁</span><span>റെക്കോർഡഡ് ക്ലാസുകൾ & സ്റ്റഡി നോട്ട്സ് മാനേജർ</span>
+  </h3>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+    <!-- റെക്കോർഡഡ് വീഡിയോ ചേർക്കാൻ -->
+    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+      <h4 class="font-bold text-white">📼 പുതിയ റെക്കോർഡഡ് ക്ലാസ് ചേർക്കുക</h4>
+      <input type="text" id="admVidTitle" placeholder="ക്ലാസിന്റെ പേര്" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+      <input type="text" id="admVidUrl" placeholder="യൂട്യൂബ് ലിങ്ക് (YouTube Unlisted/Public URL)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+      <button onclick="adminUploadRecordedVideo()" class="w-full py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl cursor-pointer">വീഡിയോ പബ്ലിഷ് ചെയ്യുക</button>
+    </div>
+
+    <!-- സ്റ്റഡി നോട്ട്സ് ചേർക്കാൻ -->
+    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
+      <h4 class="font-bold text-white">📚 പുതിയ സ്റ്റഡി നോട്ട്സ് ചേർക്കുക</h4>
+      <input type="text" id="admNoteTitle" placeholder="നോട്ട്സിന്റെ പേര്" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+      <input type="text" id="admNotePdfUrl" placeholder="ഗൂഗിൾ ഡ്രൈവ്/ഡിറക്റ്റ് PDF ലിങ്ക്" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+      <select id="admNoteAccess" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-amber-300 font-bold">
+        <option value="FREE">🟢 സൗജന്യ നോട്ട് (Free)</option>
+        <option value="PAID">🔒 പ്രീമിയം നോട്ട് (Paid Only)</option>
+      </select>
+      <button onclick="adminUploadStudyNote()" class="w-full py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl cursor-pointer">നോട്ട്സ് പബ്ലിഷ് ചെയ്യുക</button>
+    </div>
+  </div>
+</div>
+
+<script>
+async function adminUploadRecordedVideo() {
+  const title = document.getElementById('admVidTitle').value.trim();
+  const youtubeUrl = document.getElementById('admVidUrl').value.trim();
+  if (!title || !youtubeUrl) return alert("ദയവായി വിവരങ്ങൾ നൽകുക!");
+
+  await fetch(`${FIREBASE_DB_URL}/recorded_videos.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, youtubeUrl, date: new Date().toLocaleDateString('en-GB') })
+  });
+  alert("✅ റെക്കോർഡഡ് ക്ലാസ് വിജയകരമായി ചേർത്തു!");
+  document.getElementById('admVidTitle').value = '';
+  document.getElementById('admVidUrl').value = '';
+}
+
+async function adminUploadStudyNote() {
+  const title = document.getElementById('admNoteTitle').value.trim();
+  const pdfUrl = document.getElementById('admNotePdfUrl').value.trim();
+  const accessType = document.getElementById('admNoteAccess').value;
+  if (!title || !pdfUrl) return alert("ദയവായി വിവരങ്ങൾ നൽകുക!");
+
+  await fetch(`${FIREBASE_DB_URL}/study_notes.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title, pdfUrl, accessType, date: new Date().toLocaleDateString('en-GB') })
+  });
+  alert("✅ സ്റ്റഡി നോട്ട്സ് വിജയകരമായി ചേർത്തു!");
+  document.getElementById('admNoteTitle').value = '';
+  document.getElementById('admNotePdfUrl').value = '';
+}
+</script>
   <!-- 🌟 PWA ആപ്പ് ഇൻസ്റ്റാൾ ബട്ടൺ -->
   <button id="pwaAdminInstallBtn" class="hidden fixed bottom-6 left-6 z-50 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 text-slate-950 font-black px-4 py-3 rounded-2xl shadow-[0_8px_25px_rgba(16,185,129,0.5)] flex items-center space-x-2 text-xs border border-emerald-300 animate-bounce cursor-pointer">
     <span class="text-base">📲</span>
