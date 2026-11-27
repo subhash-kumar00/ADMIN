@@ -751,6 +751,86 @@
           </button>
         </div>
       </div>
+      <!-- 🎲 AUTO REVISION EXAM GENERATOR -->
+      <div class="bg-slate-950 border-2 border-amber-500/50 p-4 sm:p-6 rounded-3xl space-y-4 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-500/30">AUTO REVISION BUILDER</span>
+            <h4 class="text-sm sm:text-base font-black text-white flex items-center space-x-2 mt-1">
+              <span>🎲</span>
+              <span>നിലവിലെ പരീക്ഷകളിൽ നിന്ന് റാൻഡം റിവിഷൻ എക്സാം നിർമ്മിക്കുക</span>
+            </h4>
+            <p class="text-[11px] text-slate-400">പുതിയ JSON നൽകാതെ നിലവിലുള്ള പരീക്ഷകൾ തിരഞ്ഞെടുത്ത് അവയിലെ ചോദ്യങ്ങൾ ചേർത്ത് പുതിയ റിവിഷൻ പരീക്ഷ പബ്ലിഷ് ചെയ്യാം.</p>
+          </div>
+          <button type="button" onclick="toggleRevisionGeneratorBox()" class="px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 text-slate-950 font-black rounded-xl text-xs transition shadow-lg whitespace-nowrap cursor-pointer">
+            🎲 റിവിഷൻ എക്സാം ഉണ്ടാക്കുക
+          </button>
+        </div>
+
+        <div id="revisionGeneratorFormArea" class="hidden pt-4 border-t border-slate-800 space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-300 font-bold mb-1">റിവിഷൻ പരീക്ഷയുടെ പേര് *</label>
+              <input type="text" id="revExTitle" maxlength="120" placeholder="ഉദാ: SCERT Mega Revision - 01" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-[11px] text-emerald-400 font-bold mb-1">പ്രധാന ഫോൾഡർ (Category) *</label>
+              <input type="text" id="revExCategory" list="existingCategoriesList" value="റിവിഷൻ പരീക്ഷകൾ" placeholder="ഉദാ: റിവിഷൻ പരീക്ഷകൾ" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+            </div>
+            <div>
+              <label class="block text-[11px] text-cyan-400 font-bold mb-1">സബ് ഫോൾഡർ (Optional)</label>
+              <input type="text" id="revExSubFolder" maxlength="120" placeholder="ഉദാ: LDC Revision" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-cyan-300 focus:outline-none focus:border-cyan-500">
+            </div>
+            <div>
+              <label class="block text-[11px] text-amber-400 font-bold mb-1">ആക്സസ് ടൈപ്പ് *</label>
+              <select id="revExAccessType" class="w-full bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2 text-amber-300 font-bold">
+                <option value="FREE">🟢 FREE (സൗജന്യം)</option>
+                <option value="PAID">🔒 PAID (പ്രീമിയം)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800">
+            <div>
+              <label class="block text-[11px] text-emerald-400 font-bold mb-1">ഏതെല്ലാം കോഴ്സുകളിൽ വേണം? *</label>
+              <div id="revExamCourseCheckboxes" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <label class="block text-[11px] text-amber-300 font-bold mb-1">എത്ര ചോദ്യങ്ങൾ Random ആയി എടുക്കണം? *</label>
+              <input type="number" id="revExQuestionCount" value="25" min="5" max="200" step="1" class="w-full bg-slate-950 border border-amber-500/50 rounded-xl px-3 py-2 text-amber-300 font-black font-mono text-sm">
+              <p class="text-[10px] text-slate-500 mt-1">ലഭ്യമായ യുണീക്ക് ചോദ്യങ്ങളുടെ എണ്ണത്തിൽ കൂടുതൽ നൽകിയാൽ ലഭ്യമായവ മാത്രം ചേർക്കും.</p>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-300 font-bold mb-1">പരീക്ഷാ സമയം *</label>
+              <input type="text" id="revExTime" value="20 മിനിറ്റ്" maxlength="40" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <span class="text-xs font-bold text-cyan-400">📚 ചോദ്യങ്ങൾ എടുക്കേണ്ട പരീക്ഷകൾ ടിക്ക് ചെയ്യുക (<span id="revSelectedExamCount">0</span> എണ്ണം തിരഞ്ഞെടുത്തു)</span>
+              <div class="flex items-center gap-2">
+                <input type="text" id="revSearchSourceExams" oninput="filterRevisionSourceExams()" placeholder="പരീക്ഷ തിരയുക..." class="min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+                <button type="button" onclick="populateRevisionSourceExams()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold rounded-lg whitespace-nowrap">↻ പുതുക്കുക</button>
+              </div>
+            </div>
+            <div id="revSourceExamsCheckboxList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-56 overflow-y-auto custom-scroll pr-1">
+              <p class="text-slate-500 text-center py-4 sm:col-span-2 lg:col-span-3">പരീക്ഷകൾ ലോഡ് ചെയ്യുന്നു...</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <p class="text-[10px] text-slate-500">ഒരേ ചോദ്യവാചകം ഒന്നിലധികം പരീക്ഷകളിലുണ്ടെങ്കിൽ ഒരിക്കൽ മാത്രം ഉൾപ്പെടുത്തും.</p>
+            <div class="flex justify-end gap-3">
+              <button type="button" onclick="toggleRevisionGeneratorBox()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl cursor-pointer">റദ്ദാക്കുക</button>
+              <button type="button" onclick="generateAndPublishRevisionExam()" id="btnGenerateRevision" class="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 text-slate-950 font-black rounded-xl text-xs sm:text-sm transition shadow-lg cursor-pointer">
+                ⚡ റാൻഡം ചോദ്യങ്ങൾ എടുത്ത് പരീക്ഷ പബ്ലിഷ് ചെയ്യുക
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
 <!-- 🌟 പുതിയ പ്രധാന ഫോൾഡറുകൾ (FREE, SCERT etc.) ആഡ് ചെയ്യാനുള്ള ബോക്സ് -->
       <div class="bg-slate-950 border border-emerald-500/40 p-4 sm:p-5 rounded-3xl space-y-3.5 shadow-xl">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
@@ -2447,6 +2527,7 @@ function toggleMainFolderManager() {
         renderMainFolderPills();
         renderExamCourseCheckboxes('newExamCourseCheckboxes', 'newCourseCheckbox', ['LDC', 'LGS']);
         updateTableFilterDropdown();
+        renderRevisionCourseCheckboxes();
       } catch(e) {
         console.error("Error loading folders:", e);
       }
@@ -4169,6 +4250,246 @@ async function checkLiveStatusAdmin() {
   } catch(e) {}
 }
     
+    // ================= 🎲 AUTO REVISION EXAM GENERATOR =================
+    let revisionSourceExamsCache = [];
+
+    function renderRevisionCourseCheckboxes() {
+      const container = document.getElementById('revExamCourseCheckboxes');
+      if (!container) return;
+      const existingInputs = Array.from(container.querySelectorAll('input[name="revCourseCheckbox"]'));
+      const selected = existingInputs.length
+        ? existingInputs.filter(input => input.checked).map(input => input.value)
+        : ['LDC', 'LGS'];
+      renderExamCourseCheckboxes('revExamCourseCheckboxes', 'revCourseCheckbox', selected);
+    }
+
+    async function toggleRevisionGeneratorBox() {
+      const box = document.getElementById('revisionGeneratorFormArea');
+      if (!box) return;
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        renderRevisionCourseCheckboxes();
+        await populateRevisionSourceExams();
+      }
+    }
+
+    async function populateRevisionSourceExams() {
+      const container = document.getElementById('revSourceExamsCheckboxList');
+      if (!container) return;
+      container.innerHTML = '<p class="text-slate-500 text-center py-4 sm:col-span-2 lg:col-span-3">ഫയർബേസിൽ നിന്ന് പരീക്ഷകൾ ലോഡ് ചെയ്യുന്നു...</p>';
+
+      try {
+        const response = await fetch(`${FIREBASE_DB_URL}/exams.json`);
+        if (!response.ok) throw new Error(`പരീക്ഷാ ലിസ്റ്റ് ലഭിച്ചില്ല (HTTP ${response.status})`);
+        const data = await response.json();
+        const list = Array.isArray(data) ? data : (data && typeof data === 'object' ? Object.values(data) : []);
+        revisionSourceExamsCache = list.filter(item => item && typeof item === 'object' && (item.KEY || item.key));
+
+        if (revisionSourceExamsCache.length === 0) {
+          container.innerHTML = '<p class="text-slate-500 text-center py-4 sm:col-span-2 lg:col-span-3">നിലവിൽ തിരഞ്ഞെടുക്കാൻ പരീക്ഷകൾ ലഭ്യമല്ല.</p>';
+          updateRevSelectedCount();
+          return;
+        }
+
+        container.innerHTML = '';
+        revisionSourceExamsCache.slice().reverse().forEach((exam) => {
+          const title = String(exam.TITLE || exam.title || 'പേരില്ലാത്ത പരീക്ഷ');
+          const key = String(exam.KEY || exam.key || '');
+          const category = String(exam.CATEGORY || exam.category || '');
+          if (!key) return;
+
+          const label = document.createElement('label');
+          label.className = 'rev-source-item flex items-start gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/50 cursor-pointer transition';
+          label.dataset.search = `${title} ${category} ${key}`.toLocaleLowerCase();
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.name = 'revSourceExamCb';
+          checkbox.value = key;
+          checkbox.className = 'mt-0.5 rounded accent-amber-500 w-4 h-4 cursor-pointer shrink-0';
+          checkbox.addEventListener('change', updateRevSelectedCount);
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0';
+          const titleEl = document.createElement('span');
+          titleEl.className = 'text-xs font-bold text-white block truncate';
+          titleEl.textContent = title;
+          const detailEl = document.createElement('span');
+          detailEl.className = 'text-[10px] text-slate-400 block truncate';
+          const qCount = Number(exam.QUESTIONS || exam.questions || 0);
+          detailEl.textContent = `📁 ${category || 'വിഭാഗമില്ല'}${qCount > 0 ? ` (${qCount} Qs)` : ''}`;
+          info.append(titleEl, detailEl);
+          label.append(checkbox, info);
+          container.appendChild(label);
+        });
+
+        filterRevisionSourceExams();
+        updateRevSelectedCount();
+      } catch (error) {
+        container.innerHTML = '';
+        const errorEl = document.createElement('p');
+        errorEl.className = 'text-rose-400 text-center py-4 sm:col-span-2 lg:col-span-3';
+        errorEl.textContent = `പരീക്ഷകൾ ലോഡ് ചെയ്യാനായില്ല: ${error.message}`;
+        container.appendChild(errorEl);
+      }
+    }
+
+    function filterRevisionSourceExams() {
+      const searchInput = document.getElementById('revSearchSourceExams');
+      const query = searchInput ? searchInput.value.trim().toLocaleLowerCase() : '';
+      document.querySelectorAll('.rev-source-item').forEach(item => {
+        item.classList.toggle('hidden', Boolean(query) && !String(item.dataset.search || '').includes(query));
+      });
+    }
+
+    function updateRevSelectedCount() {
+      const countEl = document.getElementById('revSelectedExamCount');
+      if (!countEl) return;
+      countEl.textContent = document.querySelectorAll('input[name="revSourceExamCb"]:checked').length;
+    }
+
+    function shuffleQuestionsArray(array) {
+      const shuffled = Array.isArray(array) ? array.slice() : [];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function extractRevisionQuestions(payload) {
+      if (Array.isArray(payload)) return payload;
+      if (!payload || typeof payload !== 'object') return [];
+      if (Array.isArray(payload.questions)) return payload.questions;
+      if (payload.questions && typeof payload.questions === 'object') return Object.values(payload.questions);
+      return Object.values(payload).filter(item => item && typeof item === 'object' && Object.prototype.hasOwnProperty.call(item, 'q'));
+    }
+
+    async function generateAndPublishRevisionExam() {
+      const title = document.getElementById('revExTitle').value.trim();
+      const category = document.getElementById('revExCategory').value.trim() || 'റിവിഷൻ പരീക്ഷകൾ';
+      const subFolder = document.getElementById('revExSubFolder').value.trim();
+      const accessType = document.getElementById('revExAccessType').value;
+      const targetCount = Number(document.getElementById('revExQuestionCount').value);
+      const time = document.getElementById('revExTime').value.trim() || '20 മിനിറ്റ്';
+      const selectedCourses = Array.from(document.querySelectorAll('input[name="revCourseCheckbox"]:checked')).map(cb => cb.value);
+      const selectedExamKeys = Array.from(document.querySelectorAll('input[name="revSourceExamCb"]:checked')).map(cb => cb.value);
+
+      if (!title) return alert('ദയവായി റിവിഷൻ പരീക്ഷയ്ക്ക് ഒരു പേര് നൽകുക!');
+      if (!Number.isInteger(targetCount) || targetCount < 5 || targetCount > 200) return alert('ചോദ്യങ്ങളുടെ എണ്ണം 5 മുതൽ 200 വരെയുള്ള പൂർണ്ണസംഖ്യയായിരിക്കണം.');
+      if (selectedCourses.length === 0) return alert('കുറഞ്ഞത് ഒരു കോഴ്സെങ്കിലും ടിക്ക് ചെയ്യുക!');
+      if (selectedExamKeys.length === 0) return alert('ചോദ്യങ്ങൾ എടുക്കാൻ കുറഞ്ഞത് ഒരു പരീക്ഷയെങ്കിലും ടിക്ക് ചെയ്യുക!');
+
+      const controlKey = cleanTitle(title);
+      if (!controlKey) return alert('പരീക്ഷയുടെ പേര് സാധുവല്ല. മറ്റൊരു പേര് നൽകുക.');
+
+      const button = document.getElementById('btnGenerateRevision');
+      const originalButtonText = button.textContent;
+      button.textContent = 'ചോദ്യങ്ങൾ ശേഖരിച്ച് മിക്സ് ചെയ്യുന്നു...';
+      button.disabled = true;
+
+      try {
+        // Publish ചെയ്യുന്നതിന് മുമ്പ് നിലവിലെ പരീക്ഷാ ലിസ്റ്റ് വീണ്ടും വായിക്കുന്നു.
+        const examsResponse = await fetch(`${FIREBASE_DB_URL}/exams.json`);
+        if (!examsResponse.ok) throw new Error(`നിലവിലെ പരീക്ഷാ ലിസ്റ്റ് വായിക്കാനായില്ല (HTTP ${examsResponse.status})`);
+        const examsData = await examsResponse.json();
+        const currentExams = Array.isArray(examsData) ? examsData : (examsData && typeof examsData === 'object' ? Object.values(examsData) : []);
+
+        const duplicateTitle = currentExams.some(exam => exam && cleanTitle(exam.TITLE || exam.title || '') === controlKey);
+        if (duplicateTitle) throw new Error('ഈ പേരിൽ ഒരു പരീക്ഷ ഇതിനകം നിലവിലുണ്ട്. മറ്റൊരു പേര് തിരഞ്ഞെടുക്കുക.');
+
+        const fetchResults = await Promise.all(selectedExamKeys.map(async key => {
+          const response = await fetch(`${FIREBASE_DB_URL}/quiz_contents/${encodeURIComponent(key)}.json`);
+          if (!response.ok) throw new Error(`"${key}" പരീക്ഷയിലെ ചോദ്യങ്ങൾ വായിക്കാനായില്ല (HTTP ${response.status})`);
+          return { key, data: await response.json() };
+        }));
+
+        const uniqueQuestions = [];
+        const seenQuestions = new Set();
+        let skippedInvalid = 0;
+
+        fetchResults.forEach(result => {
+          const questions = extractRevisionQuestions(result.data);
+          questions.forEach(question => {
+            if (!question || typeof question !== 'object' || !String(question.q || '').trim()) {
+              skippedInvalid++;
+              return;
+            }
+            const normalizedQuestion = String(question.q).normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+            if (!seenQuestions.has(normalizedQuestion)) {
+              seenQuestions.add(normalizedQuestion);
+              uniqueQuestions.push(question);
+            }
+          });
+        });
+
+        if (uniqueQuestions.length === 0) throw new Error('തിരഞ്ഞെടുത്ത പരീക്ഷകളിൽ ഉപയോഗിക്കാവുന്ന ചോദ്യങ്ങൾ ഒന്നും കണ്ടെത്താനായില്ല.');
+
+        const finalQuestions = shuffleQuestionsArray(uniqueQuestions).slice(0, Math.min(targetCount, uniqueQuestions.length));
+        const customKey = `rev_exam_${Date.now()}`;
+        const mainFolder = selectedCourses.join(', ');
+        const newExamEntry = {
+          TITLE: title,
+          CATEGORY: category,
+          SUB_FOLDER: subFolder,
+          MAIN_FOLDER: mainFolder,
+          access_type: accessType,
+          FILEURL: 'quiz.html',
+          TOPICS: `${selectedExamKeys.length} പരീക്ഷകളിൽ നിന്നുള്ള റാൻഡം റിവിഷൻ`,
+          QUESTIONS: finalQuestions.length,
+          TIME: time,
+          BADGE: 'LATEST',
+          KEY: customKey
+        };
+        const controlPayload = {
+          status: 'LATEST',
+          mainFolder,
+          category,
+          subFolder,
+          access_type: accessType,
+          isPublished: true
+        };
+
+        // ആദ്യം ചോദ്യങ്ങളും കൺട്രോൾ വിവരങ്ങളും സേവ് ചെയ്തശേഷം മാത്രമാണ് പരീക്ഷാ ലിസ്റ്റിൽ ചേർക്കുന്നത്.
+        const questionSave = await fetch(`${FIREBASE_DB_URL}/quiz_contents/${customKey}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(finalQuestions)
+        });
+        if (!questionSave.ok) throw new Error(`ചോദ്യങ്ങൾ സേവ് ചെയ്യാനായില്ല (HTTP ${questionSave.status})`);
+
+        const controlSave = await fetch(`${FIREBASE_DB_URL}/portal_config/exam_controls/${controlKey}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(controlPayload)
+        });
+        if (!controlSave.ok) throw new Error(`പരീക്ഷാ കൺട്രോൾ വിവരങ്ങൾ സേവ് ചെയ്യാനായില്ല (HTTP ${controlSave.status})`);
+
+        const updatedExams = [...currentExams.filter(Boolean), newExamEntry];
+        const examsSave = await fetch(`${FIREBASE_DB_URL}/exams.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updatedExams)
+        });
+        if (!examsSave.ok) throw new Error(`പരീക്ഷാ ലിസ്റ്റിൽ ചേർക്കാനായില്ല (HTTP ${examsSave.status})`);
+
+        sendOneSignalBroadcastPush(
+          '🎲 പുതിയ റിവിഷൻ പരീക്ഷ ആരംഭിച്ചു!',
+          `"${title}" (${finalQuestions.length} ചോദ്യങ്ങൾ) ഇപ്പോൾ പോർട്ടലിൽ ലഭ്യമാണ്!`
+        );
+
+        const shortfallMessage = finalQuestions.length < targetCount ? `\nആവശ്യപ്പെട്ടത് ${targetCount} ചോദ്യങ്ങളായിരുന്നു; ലഭ്യമായ യുണീക്ക് ചോദ്യങ്ങൾ ${finalQuestions.length} മാത്രമായതിനാൽ അത്രയും ചേർത്തു.` : '';
+        const invalidMessage = skippedInvalid ? `\nചോദ്യരൂപം ശരിയല്ലാത്ത ${skippedInvalid} എൻട്രികൾ ഒഴിവാക്കി.` : '';
+        alert(`🎉 വിജയം! ആകെ ${uniqueQuestions.length} യുണീക്ക് ചോദ്യങ്ങളിൽ നിന്ന് ${finalQuestions.length} ചോദ്യങ്ങൾ തിരഞ്ഞെടുത്ത് "${title}" പബ്ലിഷ് ചെയ്തു!${shortfallMessage}${invalidMessage}`);
+        location.reload();
+      } catch (error) {
+        alert(`റിവിഷൻ പരീക്ഷ നിർമ്മിക്കുന്നതിൽ തടസ്സം നേരിട്ടു: ${error.message || error}`);
+      } finally {
+        button.textContent = originalButtonText;
+        button.disabled = false;
+      }
+    }
+
   </script>
   
 
